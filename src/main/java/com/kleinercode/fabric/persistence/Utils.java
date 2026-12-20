@@ -16,12 +16,12 @@ public class Utils {
         ItemLore lore = itemStack.get(DataComponents.LORE);
         if (lore == null) return false;
         for (Component text : lore.lines()) {
-            if (text.contains(Component.literal("Persistent"))) return true;
+            if (text.getString().equals("Persistent")) return true;
         }
         for (Component text : lore.styledLines()) {
-            if (text.contains(Component.literal("Persistent"))) return true;
+            if (text.getString().equals("Persistent")) return true;
             for (Component textSibling : text.getSiblings()) {
-                if (textSibling.contains(Component.literal("Persistent"))) return true;
+                if (textSibling.getString().equals("Persistent")) return true;
             }
         }
         return false;
